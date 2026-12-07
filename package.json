@@ -1,0 +1,16 @@
+{
+  "name": "roche-limit",
+  "version": "0.18.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/start.mjs",
+    "phone": "node server/start.mjs --lan",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke-test.mjs"
+  }
+}

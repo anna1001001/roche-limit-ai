@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {openStore} from '../server/store.mjs';
+import {toolDefinitions,executeTool,systemPrompt,converse} from '../server/space.mjs';
+const setup=t=>{const s=openStore(':memory:');s.memory.reconcile('main');t.after(()=>s.close());return s;};
+function episode(s,i,{conversation='main',title='当前场景',scene='场景 '+i}={}){const t=s.begin(undefined,scene,conversation);s.complete(t.id,'继续故事','fixture',null);const src=s.memory.stageSelection(conversation,{turnId:t.id,role:'user',text:scene}).source;const card=s.memory.put(conversation,{kind:'event',key:'episode.'+i,title:'记忆 '+i,body:scene,evidence:[{source:src.id,quote:scene}]});s.memory.put(conversation,{kind:'state',key:'story.current_scene',title,body:scene,evidence:[{source:src.id,quote:scene}]});return {card,src,turn:s.get(t.id)};}
+test('timeless facts are not incomplete events and recollections retain their known source location',t=>{
+ const s=setup(t),a=episode(s,0),fact=s.memory.put('main',{kind:'canon',key:'style',title:'人物口吻',body:'人物使用第一人称'}),identity=s.memory.put('main',{kind:'detail',key:'character.identity.test',title:'Test',body:'角色职业'}),missing=s.memory.put('main',{kind:'event',title:'来源未关联',body:'一段手写事件'}),past=s.memory.put('main',{kind:'event',key:'past',title:'讲述童年',body:'人物回忆童年',retrospective:true,evidence:[{source:a.src.id,quote:a.src.body}]});
+ const data=s.memory.status('main').timeline;assert.deepEqual(new Set(data.timeless_ids),new Set([fact.id,identity.id]));assert.deepEqual(data.unplaced_ids,[missing.id]);assert.deepEqual(data.mentioned_ids,[past.id]);assert.ok(data.groups[0].card_ids.includes(past.id));const recalled=s.memory.recall('main','讲述童年')[0];assert.equal(recalled.storyOrder,null);assert.equal(recalled.sourceOrder,a.src.position);assert.equal(recalled.timelineOrder,a.src.position);assert.match(recalled.timeNotice,/不代表往事当时发生|不代表往事在当时发生|不代表往事当时|不代表往事/);
+});
+test('scene labels use saved scene descriptions, merge adjacent duplicates and retain exact calibration anchors',t=>{
+ const s=setup(t),a=episode(s,1,{scene:'湖畔钓鱼。收拾器材。'});episode(s,2,{scene:'湖畔钓鱼。等待日落。'});episode(s,3,{title:'当前场景：山路回程',scene:'开车回家'});const data=s.memory.status('main').timeline;
+ assert.equal(data.groups.length,2);assert.deepEqual(data.groups.map(g=>g.title),['湖畔钓鱼','山路回程']);assert.equal(data.groups[0].anchor_source,a.src.id);assert.equal(data.groups[0].card_ids.length,2);assert.ok(!data.groups.some(g=>/当前场景/.test(g.title)));
+});
+test('model timeline is paginated and story-scoped, omitting unapproved and invalid memories',t=>{
+ const s=setup(t);for(let i=0;i<25;i++)episode(s,i);const other=s.newConversation('other').id,foreign=episode(s,99,{conversation:other,scene:'FOREIGN_SECRET'});
+ s.memory.put('main',{kind:'event',title:'REVIEW_SECRET',key:'review',body:'不得当作已确认事实',status:'review'});const page=executeTool(s,'get_story_timeline',{},true,{conversation:'main'});assert.equal(page.page,1);assert.equal(page.totalStages,25);assert.equal(page.scenes.length,5);const earlier=executeTool(s,'get_story_timeline',{page:0},true,{conversation:'main'});assert.equal(earlier.scenes.length,20);assert.equal(earlier.nextPage,1);assert.ok(!JSON.stringify(page).includes('SECRET'));
+ const selected=s.memory.timeline('main',{query:'场景 24'});assert.equal(selected.scenes.length,1);const detail=s.memory.timeline('main',{scene_id:selected.scenes[0].id});assert.equal(detail.memories.length,1);assert.throws(()=>s.memory.timeline('main',{scene_id:foreign.src.id}),/本故事/);assert.throws(()=>s.memory.timeline('main',{page:-1}),/页码/);
+});
+test('timeline summaries and read tool reach the final model request without injecting the whole history',async t=>{
+ const s=setup(t);for(let i=0;i<8;i++)episode(s,i,{scene:'清楚的场景 '+i+'。详细说明。'});const settings={conversation:'main',connection:'api',model:'fixture',purpose:'chat'};const prompt=systemPrompt(s,settings);assert.match(prompt,/get_story_timeline/);assert.match(prompt,/story\.progress/);assert.match(prompt,/清楚的场景 7/);assert.ok(JSON.stringify(s.memory.context('main','')).length<=9000);assert.ok(toolDefinitions(true,settings).some(t=>t.name==='get_story_timeline'));
+ let rounds=0;await converse({store:s,provider:async args=>{rounds++;if(rounds===1){assert.ok(args.tools.some(t=>t.name==='get_story_timeline'));return {content:[{type:'tool_use',id:'timeline',name:'get_story_timeline',input:{query:'场景 1'}}],reason:'tool_use'};}assert.ok(JSON.stringify(args.messages).includes('清楚的场景 1'));return {text:'已经找到了对应的历史片段',content:[{type:'text',text:'已经找到了对应的历史片段'}],reason:'end_turn'};},settings,conversation:'main',model:'fixture',messages:[{role:'user',content:'查一下早先发生的事'}],onDelta:()=>{},onEvent:()=>{},signal:new AbortController().signal});assert.equal(rounds,2);
+});
+test('editing source removes invalid timeline entries without moving cards into another story',t=>{
+ const s=setup(t),a=episode(s,0);assert.equal(s.memory.timeline('main').totalStages,1);s.changeMessage(a.turn.id,'user','edit','修改了这条原文',a.turn.revision);assert.equal(s.memory.timeline('main').totalStages,0);
+});

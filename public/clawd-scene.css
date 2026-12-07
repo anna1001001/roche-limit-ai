@@ -1,0 +1,165 @@
+/* Clawd scenes (home illustration), converted from the final design canvas. */
+@keyframes cwbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cwblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes cwrain{from{transform:translateY(0)}to{transform:translateY(32px)}}
+@keyframes cwtw{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes cwmet{0%,70%{transform:translate(0,0);opacity:0}72%{opacity:1}86%{transform:translate(-130px,78px);opacity:0}100%{opacity:0}}
+@keyframes cwsteam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes cwwave{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+@keyframes cwwash{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes cwgull{from{transform:translate(0,0)}to{transform:translate(34px,-10px)}}
+@keyframes cwglow{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes cwblinkr{0%,50%{opacity:1}51%,100%{opacity:.12}}
+@keyframes cwtick{from{transform:translateX(0)}to{transform:translateX(-128px)}}
+@keyframes cwskate{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes cwdash{to{stroke-dashoffset:-48}}
+@keyframes cwrip{0%{transform:scale(.3);opacity:.85}100%{transform:scale(1.7);opacity:0}}
+@keyframes cwfall{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
+@keyframes cwrot{to{transform:rotate(360deg)}}
+@keyframes cwcrab{from{transform:translateX(0)}to{transform:translateX(28px)}}
+@keyframes cwflap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@keyframes cwneon{0%,86%,90%,100%{opacity:1}88%{opacity:.3}}
+.cw-bob{animation:cwbob 3.2s ease-in-out infinite}
+.cw-blink{transform-box:fill-box;transform-origin:center;animation:cwblink 5s infinite}
+.cw-rain{animation:cwrain .7s linear infinite}
+.cw-tw{animation:cwtw 3s ease-in-out infinite}
+.cw-meteor{animation:cwmet 6s ease-in infinite}
+.cw-steam{animation:cwsteam 3s ease-out infinite}
+.cw-wave{animation:cwwave 4.5s ease-in-out infinite alternate}
+.cw-wash{animation:cwwash 4s ease-in-out infinite}
+.cw-gull{animation:cwgull 9s ease-in-out infinite alternate}
+.cw-glow{animation:cwglow 4s ease-in-out infinite}
+.cw-blinkr{animation:cwblinkr 1.6s steps(1) infinite}
+.cw-tick{animation:cwtick 7s linear infinite}
+.cw-skate{animation:cwskate 1.6s ease-in-out infinite}
+.cw-dash{animation:cwdash .7s linear infinite}
+.cw-rip{transform-box:fill-box;transform-origin:center;animation:cwrip 2s ease-out infinite}
+.cw-fall{animation:cwfall .9s linear infinite}
+.cw-rot{transform-box:fill-box;transform-origin:center;animation:cwrot 40s linear infinite}
+.cw-crab{animation:cwcrab 3.5s ease-in-out infinite alternate}
+.cw-flap{transform-box:fill-box;transform-origin:center;animation:cwflap .32s ease-in-out infinite alternate}
+.cw-neon{animation:cwneon 5s steps(1) infinite}
+@keyframes cwr1{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@keyframes cwr2{from{transform:translateY(0)}to{transform:translateY(150px)}}
+@keyframes cwr3{from{transform:translateY(0)}to{transform:translateY(240px)}}
+@keyframes cwsplash{0%{transform:scale(.2);opacity:0}15%{opacity:.95}60%{transform:scale(1);opacity:.55}100%{transform:scale(1.15);opacity:0}}
+@keyframes cwdrip{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(34px);opacity:0}}
+@keyframes cwslide{0%{transform:translateY(0);opacity:0}8%{opacity:.9}85%{opacity:.8}100%{transform:translateY(110px);opacity:0}}
+.cw-r1{animation:cwr1 .95s linear infinite}
+.cw-r2{animation:cwr2 .72s linear infinite}
+.cw-r3{animation:cwr3 .55s linear infinite}
+.cw-splash{transform-box:fill-box;transform-origin:50% 100%;animation:cwsplash 1.1s ease-out infinite}
+.cw-drip{animation:cwdrip 1.4s ease-in infinite}
+.cw-slide{animation:cwslide 6s cubic-bezier(.5,0,.9,.6) infinite}
+@media (prefers-reduced-motion:reduce){.cw-bob,.cw-blink,.cw-rain,.cw-tw,.cw-meteor,.cw-steam,.cw-wave,.cw-wash,.cw-gull,.cw-glow,.cw-blinkr,.cw-tick,.cw-skate,.cw-dash,.cw-rip,.cw-fall,.cw-rot,.cw-crab,.cw-flap,.cw-neon,.cw-r1,.cw-r2,.cw-r3,.cw-splash,.cw-drip,.cw-slide{animation:none}}
+/* CS-Miami */
+@keyframes mi-far{from{transform:translateX(0)}to{transform:translateX(-390px)}}
+@keyframes mi-mid{from{transform:translateX(0)}to{transform:translateX(-390px)}}
+@keyframes mi-post{from{transform:translateX(0)}to{transform:translateX(-24px)}}
+@keyframes mi-shadow{from{transform:translateX(0)}to{transform:translateX(-130px)}}
+@keyframes mi-dash{to{stroke-dashoffset:48}}
+@keyframes mi-skate{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+@keyframes mi-wind{0%{transform:translateX(30px);opacity:0}30%{opacity:.85}100%{transform:translateX(-40px);opacity:0}}
+@keyframes mi-tw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes mi-neon{0%,86%,90%,100%{opacity:1}88%{opacity:.35}}
+@keyframes mi-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mi-far{animation:mi-far 48s linear infinite}
+.mi-mid{animation:mi-mid 7s linear infinite}
+.mi-post{animation:mi-post .3s linear infinite}
+.mi-shadow{animation:mi-shadow 1.05s linear infinite}
+.mi-dash{animation:mi-dash .42s linear infinite}
+.mi-skate{animation:mi-skate 1.4s ease-in-out infinite}
+.mi-wind{animation:mi-wind 1.1s linear infinite}
+.mi-tw{animation:mi-tw 3s ease-in-out infinite}
+.mi-neon{animation:mi-neon 5s steps(1) infinite}
+.mi-blink{transform-box:fill-box;transform-origin:center;animation:mi-blink 5s infinite}
+@media (prefers-reduced-motion:reduce){.mi-far,.mi-mid,.mi-post,.mi-shadow,.mi-dash,.mi-skate,.mi-wind,.mi-tw,.mi-neon,.mi-blink{animation:none}}
+/* CS-TimesSq */
+@keyframes ts-c1{0%,100%{fill:#FF4D6D}33%{fill:#FFB703}66%{fill:#4CC9F0}}
+@keyframes ts-c2{0%,100%{fill:#5A2EA6}50%{fill:#2F6FE0}}
+@keyframes ts-c3{0%,100%{fill:#0FB98A}50%{fill:#F2B53C}}
+@keyframes ts-fade{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes ts-flick{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes ts-tick{from{transform:translateX(0)}to{transform:translateX(-180px)}}
+@keyframes ts-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ts-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ts-drip{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(34px);opacity:0}}
+@keyframes ts-rip{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes ts-spark{0%,100%{opacity:.4}50%{opacity:1}}
+.ts-c1{animation:ts-c1 6s linear infinite}
+.ts-c2{animation:ts-c2 5s ease-in-out infinite}
+.ts-c3{animation:ts-c3 7s ease-in-out infinite}
+.ts-fade{animation:ts-fade 5s ease-in-out infinite}
+.ts-flick{animation:ts-flick 2.2s ease-in-out infinite}
+.ts-tick{animation:ts-tick 6s linear infinite}
+.ts-blink{transform-box:fill-box;transform-origin:center;animation:ts-blink 5s infinite}
+.ts-bob{animation:ts-bob 3.2s ease-in-out infinite}
+.ts-drip{animation:ts-drip 1.4s ease-in infinite}
+.ts-rip{transform-box:fill-box;transform-origin:center;animation:ts-rip 2s ease-out infinite}
+.ts-spark{animation:ts-spark 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ts-c1,.ts-c2,.ts-c3,.ts-fade,.ts-flick,.ts-tick,.ts-blink,.ts-bob,.ts-drip,.ts-rip,.ts-spark{animation:none}}
+/* CS-Jungle */
+@keyframes jg-fall{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
+@keyframes jg-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes jg-flap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@keyframes jg-hum{from{transform:scaleY(1)}to{transform:scaleY(.2)}}
+@keyframes jg-fly{0%{transform:translate(0,0)}25%{transform:translate(14px,-10px)}50%{transform:translate(26px,2px)}75%{transform:translate(10px,8px)}100%{transform:translate(0,0)}}
+@keyframes jg-hover{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-4px)}}
+@keyframes jg-snail{from{transform:translateX(0)}to{transform:translateX(18px)}}
+@keyframes jg-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes jg-drip{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(28px);opacity:0}}
+@keyframes jg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes jg-ray{0%,100%{opacity:.45}50%{opacity:.75}}
+.jg-fall{animation:jg-fall .9s linear infinite}
+.jg-sway{transform-box:view-box;transform-origin:178px 62px;animation:jg-sway 6s ease-in-out infinite}
+.jg-flap{transform-box:fill-box;transform-origin:center;animation:jg-flap .32s ease-in-out infinite alternate}
+.jg-hum{transform-box:fill-box;transform-origin:50% 100%;animation:jg-hum .06s linear infinite alternate}
+.jg-fly{animation:jg-fly 7s ease-in-out infinite}
+.jg-hover{animation:jg-hover 1.2s ease-in-out infinite}
+.jg-snail{animation:jg-snail 14s ease-in-out infinite alternate}
+.jg-blink{transform-box:fill-box;transform-origin:center;animation:jg-blink 4.5s infinite}
+.jg-drip{animation:jg-drip 1.8s ease-in infinite}
+.jg-bob{animation:jg-bob 3.2s ease-in-out infinite}
+.jg-ray{animation:jg-ray 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.jg-fall,.jg-sway,.jg-flap,.jg-hum,.jg-fly,.jg-hover,.jg-snail,.jg-blink,.jg-drip,.jg-bob,.jg-ray{animation:none}}
+/* CS-Cafe */
+@keyframes cf-r1{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@keyframes cf-r2{from{transform:translateY(0)}to{transform:translateY(150px)}}
+@keyframes cf-slide{0%{transform:translateY(0);opacity:0}8%{opacity:.9}85%{opacity:.8}100%{transform:translateY(110px);opacity:0}}
+@keyframes cf-steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes cf-glow{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes cf-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes cf-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes cf-leaf{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.cf-r1{animation:cf-r1 .95s linear infinite}
+.cf-r2{animation:cf-r2 .7s linear infinite}
+.cf-slide{animation:cf-slide 6s cubic-bezier(.5,0,.9,.6) infinite}
+.cf-steam{animation:cf-steam 2.6s ease-out infinite}
+.cf-glow{animation:cf-glow 4s ease-in-out infinite}
+.cf-bob{animation:cf-bob 3.4s ease-in-out infinite}
+.cf-blink{transform-box:fill-box;transform-origin:center;animation:cf-blink 5s infinite}
+.cf-leaf{transform-box:fill-box;transform-origin:50% 0;animation:cf-leaf 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cf-r1,.cf-r2,.cf-slide,.cf-steam,.cf-glow,.cf-bob,.cf-blink,.cf-leaf{animation:none}}
+/* CS-Bedroom */
+@keyframes bd-r1{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@keyframes bd-r2{from{transform:translateY(0)}to{transform:translateY(150px)}}
+@keyframes bd-slide{0%{transform:translateY(0);opacity:0}8%{opacity:.85}85%{opacity:.75}100%{transform:translateY(120px);opacity:0}}
+@keyframes bd-tw{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes bd-glow{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes bd-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.05)}}
+@keyframes bd-z{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}100%{opacity:0;transform:translate(8px,-18px)}}
+@keyframes bd-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.bd-r1{animation:bd-r1 1s linear infinite}
+.bd-r2{animation:bd-r2 .72s linear infinite}
+.bd-slide{animation:bd-slide 6.5s cubic-bezier(.5,0,.9,.6) infinite}
+.bd-tw{transform-box:fill-box;transform-origin:center;animation:bd-tw 3s ease-in-out infinite}
+.bd-glow{animation:bd-glow 5s ease-in-out infinite}
+.bd-breathe{transform-box:fill-box;transform-origin:50% 100%;animation:bd-breathe 3.4s ease-in-out infinite}
+.bd-z{animation:bd-z 3.4s ease-out infinite}
+.bd-bob{animation:bd-bob 4.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bd-r1,.bd-r2,.bd-slide,.bd-tw,.bd-glow,.bd-breathe,.bd-z,.bd-bob{animation:none}}
+/* The app styles every svg as a line icon; scene art needs SVG defaults back. */
+.clawd-scene svg{width:auto;height:auto;fill:#000;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}
+.clawd-scene{position:relative;overflow:hidden}
+.clawd-scene .clawd-art,.clawd-scene .clawd-rain{display:block;width:100%;height:100%}
+.clawd-scene .clawd-rain{position:absolute;inset:0;pointer-events:none}

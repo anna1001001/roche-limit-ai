@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cloud-snapshot-20261205",
+    "date": "2026-12-05",
+    "version": "0.18.0",
+    "kind": "release",
+    "status": "implemented",
+    "area": "代码发行",
+    "title": "多模型连接与长期记忆",
+    "summary": "在电脑上运行 Roche，可在独立故事空间中聊天、查询记忆、整理作品。",
+    "why": "提供可从空数据库启动的代码版本。",
+    "changes": [
+      "包含聊天、微信式消息、故事空间和多模型连接。",
+      "为新安装提供通用示例与相对路径。"
+    ],
+    "validation": "空库启动和自动测试可在本机复现，命令见 README。",
+    "evidence": [
+      "README.md",
+      "tests/"
+    ]
+  }
+]

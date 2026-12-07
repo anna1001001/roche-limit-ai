@@ -1,0 +1,21 @@
+[
+  {
+    "name": "marked",
+    "version": "18.0.13",
+    "integrity": "sha512-xTxVzZsBFwunP6HDmtBkabUQEYArnP7/rMDGmPj9SlrKlQ4i8MdYVow+nJL0eOqwpUqhzBoTBRADGN6uYwPyOw==",
+    "source": "https://registry.npmjs.org/marked/-/marked-18.0.13.tgz"
+  },
+  {
+    "name": "dompurify",
+    "version": "3.4.15",
+    "integrity": "sha512-EUBjM+B+lkDE41iE82DDSCfkoPGfXx8IxFxPMjNzm/Uk4xDet77rTN9wqlxlVg71kK7XGuUMv6wUxJUwwv+Xyw==",
+    "source": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.15.tgz"
+  },
+  {
+    "name": "cormorant-garamond-italic",
+    "version": "google-fonts-v21-latin",
+    "integrity": "sha256-6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55",
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2",
+    "license": "OFL-1.1 (cormorant-garamond-LICENSE)"
+  }
+]

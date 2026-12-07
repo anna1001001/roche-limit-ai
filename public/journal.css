@@ -1,0 +1,177 @@
+/* A compact reading column shared by the growth and runtime logs. */
+#space-view[data-feature="activity"] > * {
+  max-width: 760px;
+  margin-inline: auto;
+}
+#space-view[data-feature="activity"] .space-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 10px;
+}
+#space-view[data-feature="activity"] #space-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -.02em;
+}
+#space-view[data-feature="activity"] .space-intro:empty { display: none }
+
+#space-view .journal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  margin: 0 0 10px;
+  border-radius: 999px;
+  background: var(--seg-bg);
+}
+#space-view .journal-tabs button {
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--lk-text);
+  font-size: 14px;
+}
+#space-view .journal-tabs button[aria-selected=true] {
+  background: var(--seg-pill);
+  box-shadow: var(--seg-shadow);
+  font-weight: 600;
+}
+.roche-journal {
+  container-type: inline-size;
+  color: var(--lk-text);
+  padding-bottom: 16px;
+}
+.journal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.journal-controls input,
+.journal-controls select {
+  min-width: 0;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid var(--lk-line);
+  border-radius: 8px;
+  background: var(--lk-card);
+  color: var(--lk-text);
+  font: inherit;
+  font-size: 14px;
+}
+.journal-controls input { flex: 1 1 180px; font-size: 16px }
+.journal-controls button,
+.journal-more {
+  margin: 0;
+  min-height: 38px;
+  padding: 4px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.journal-count {
+  margin: 8px 0 6px;
+  color: var(--lk-sec);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.journal-timeline { border-top: 1px solid var(--lk-line) }
+.journal-row,
+.journal-runtime {
+  position: relative;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lk-line);
+  overflow-wrap: anywhere;
+}
+.journal-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding-inline-end: 56px;
+  color: var(--lk-sec);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.journal-meta time,
+.journal-version { font-variant-numeric: tabular-nums }
+.journal-date small { margin-inline-start: 3px; font-size: inherit }
+.journal-tag { color: var(--acc-text); font-weight: 600 }
+.journal-runtime .journal-tag { color: var(--lk-sec) }
+.journal-runtime .kind-fix { color: var(--lk-danger) }
+.journal-row h3,
+.journal-runtime h3 {
+  margin: 4px 0 2px;
+  padding-inline-end: 12px;
+  color: var(--lk-text);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.journal-runtime h3 { font-size: 16px }
+.journal-summary {
+  margin: 0;
+  color: var(--lk-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.journal-details {
+  color: var(--lk-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.journal-details > summary {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  min-width: 52px;
+  min-height: 40px;
+  color: var(--acc-text);
+  cursor: pointer;
+  font-size: 13px;
+  list-style: none;
+}
+.journal-details > summary::-webkit-details-marker { display: none }
+.journal-details > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  margin-right: 3px;
+}
+.journal-details[open] > summary::after { transform: translateY(2px) rotate(225deg) }
+.journal-details[open] { margin-top: 8px; border-top: 1px solid var(--lk-hair) }
+.journal-details h4 { margin: 10px 0 2px; font-size: 14px; color: var(--lk-text) }
+.journal-details p,
+.journal-details ul { margin: 0 }
+.journal-details ul { padding-inline-start: 1.3em }
+.journal-evidence,
+.journal-recorded { color: var(--lk-sec); font-size: 12px }
+.journal-details .journal-recorded { margin-top: 6px }
+.journal-history { margin-top: 4px }
+.journal-history summary { padding-block: 8px; color: var(--acc-text); cursor: pointer }
+.journal-history section { padding: 2px 0 6px 12px; border-left: 1px solid var(--lk-line) }
+.journal-more { display: block; margin: 10px auto }
+.journal-controls :focus-visible,
+.journal-details summary:focus-visible,
+.journal-tabs :focus-visible,
+.journal-more:focus-visible { outline: 2px solid var(--acc-text); outline-offset: 2px }
+@container (max-width: 570px) {
+  .journal-controls { column-gap: 4px }
+  .journal-controls input { flex-basis: 100% }
+  .journal-controls select { flex: 1 }
+  .journal-controls button { padding-inline: 6px }
+}
+@media (pointer: coarse) {
+  .journal-tabs button, .journal-controls button, .journal-controls input,
+  .journal-controls select, .journal-details > summary, .journal-more { min-height: 44px }
+  #space-view .journal-tabs button { min-height: 40px }
+}

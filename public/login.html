@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" class="login-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0A12">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title data-i18n="Roche Limit · 欢迎回来">Roche Limit · 欢迎回来</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/mobile.css?v=login-20261007">
+  <link rel="stylesheet" href="/look.css?v=login-duo-20261031">
+</head>
+<body class="login-page look-login lx">
+  <!-- The Roche limit: a moon drawn too close to its planet comes apart into a ring of light. -->
+  <div class="lx-sky" aria-hidden="true">
+    <div class="lx-nebula"></div>
+    <canvas id="lx-stars"></canvas>
+    <svg class="lx-world" viewBox="-260 -260 520 520">
+      <defs>
+        <radialGradient id="lx-body" cx=".42" cy=".38" r=".78" fx=".3" fy=".26">
+          <stop offset="0" class="lx-body-light"/>
+          <stop offset=".46" class="lx-body-mid"/>
+          <stop offset="1" class="lx-body-dark"/>
+        </radialGradient>
+        <radialGradient id="lx-glow" r=".5">
+          <stop offset=".55" class="lx-glow-in"/>
+          <stop offset="1" class="lx-glow-out"/>
+        </radialGradient>
+        <clipPath id="lx-back" clipPathUnits="userSpaceOnUse"><rect x="-300" y="-300" width="600" height="300"/></clipPath>
+        <clipPath id="lx-front" clipPathUnits="userSpaceOnUse"><rect x="-300" y="0" width="600" height="300"/></clipPath>
+      </defs>
+      <circle class="lx-halo" r="250" fill="url(#lx-glow)"/>
+      <g class="lx-tilt" clip-path="url(#lx-back)"><circle class="lx-band" r="180"/><circle class="lx-band lx-band-thin" r="152"/><g class="lx-spin" id="lx-ring-back"></g></g>
+      <circle class="lx-planet" r="92" fill="url(#lx-body)"/>
+      <circle class="lx-rim" r="92"/>
+      <g class="lx-tilt" clip-path="url(#lx-front)"><circle class="lx-band" r="180"/><circle class="lx-band lx-band-thin" r="152"/><g class="lx-spin" id="lx-ring-front"></g></g>
+    </svg>
+  </div>
+  <main class="login-layout">
+    <section class="login-intro" aria-labelledby="login-brand">
+      <h1 id="login-brand">Roche Limit</h1>
+      <p class="login-intro-copy" data-i18n="近到洛希极限，便化作环绕你的光。">近到洛希极限，便化作环绕你的光。</p>
+    </section>
+    <section class="login-card" aria-labelledby="login-heading">
+      <h2 id="login-heading" data-i18n="输入配对码，回到我们的故事里。">输入配对码，回到我们的故事里。</h2>
+      <form id="login-form">
+        <label class="login-label" for="pair-code" data-i18n="配对码">配对码</label>
+        <div class="login-input-wrap">
+          <svg class="login-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><path d="m11 12 8 8m-4-4 2-2m-5-1 2-2"/></svg>
+          <input id="pair-code" name="code" type="password" inputmode="text" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="粘贴或输入配对码" data-i18n-placeholder="粘贴或输入配对码" aria-describedby="login-error login-code-help" required>
+          <button id="pair-code-visibility" class="login-visibility" type="button" aria-label="显示配对码" data-i18n-aria-label="显示配对码" aria-pressed="false" aria-controls="pair-code">
+            <svg class="login-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="login-eye-slash" d="m4 4 16 16"/></svg>
+          </button>
+        </div>
+        <p id="login-error" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button id="login-submit" class="login-submit" type="submit">
+          <span id="login-submit-label" data-i18n="进入 Roche">进入 Roche</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+      <details class="login-help">
+        <summary><span data-i18n="配对码在哪里？">配对码在哪里？</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+        <p id="login-code-help"><span data-i18n="在电脑的 Roche 中打开">在电脑的 Roche 中打开</span><strong data-i18n="设置 → 手机">设置 → 手机</strong><span data-i18n="，复制配对码后，粘贴到这里。">，复制配对码后，粘贴到这里。</span></p>
+      </details>
+    </section>
+  </main>
+  <div class="login-language"><label for="login-language-select" data-i18n="语言">语言</label><select id="login-language-select" aria-label="界面语言" data-i18n-aria-label="界面语言"><option value="zh">中文</option><option value="en">English</option></select></div>
+  <footer class="login-footer">
+    <span class="login-connection-note"><span aria-hidden="true"></span><span data-i18n="手机与电脑连接同一 Wi-Fi">手机与电脑连接同一 Wi-Fi</span></span>
+    <span data-i18n="电脑与 Roche 需保持运行">电脑与 Roche 需保持运行</span>
+  </footer>
+  <script type="module" src="/mobile.js?v=login-20261025"></script>
+</body>
+</html>

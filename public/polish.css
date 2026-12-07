@@ -1,0 +1,112 @@
+/* Quiet reading surfaces, one border, and a shared three-level type scale. */
+:root{--reading-surface:color-mix(in srgb,var(--panel) 97%,var(--surface));--type-title:21px;--type-body:16px;--type-meta:13px}
+.diary-list,.memory-list{gap:18px}
+.diary-page,.memory-card{background:var(--reading-surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 5px 20px #00000006}
+.diary-page h2,.memory-card h3{font-size:var(--type-title);font-weight:500;line-height:1.5;margin:12px 0 16px}
+.diary-page p,.memory-card>.preserve{font-size:var(--type-body);line-height:1.95;overflow-wrap:anywhere}
+.diary-page small,.memory-label,.memory-source,.diary-source{font-size:var(--type-meta);line-height:1.7;color:var(--muted)}
+.diary-open{padding:0}.diary-open p{margin-bottom:16px}
+.source-link{display:block;width:100%;padding:10px 0 0;margin:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);min-height:44px}
+.source-link:hover{color:var(--accent)}
+.diary-reading{font-size:17px;line-height:2.05}
+.anniversary-count{display:block;font-size:26px;font-weight:500;color:var(--accent);margin:8px 0 18px;letter-spacing:.3px}
+.memory-card .text-button{border:0;margin:12px 14px 0 0;padding:8px 0;min-height:44px;font-size:13px}
+.memory-source{display:block;margin-top:18px;overflow-wrap:anywhere}
+.memory-tabs>button{position:relative;padding-right:14px;min-height:44px}
+.memory-tabs .feature-update-star{position:static;display:inline-block;width:9px;height:11px;margin-left:7px;vertical-align:middle}
+.calendar-record{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:13px;background:var(--reading-surface);padding:18px 20px;margin:12px 0;border-radius:16px}
+.calendar-record>input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;margin:4px 0 0;accent-color:var(--accent)}
+.calendar-record-body{flex:1;min-width:0}
+.calendar-record-kind{font-size:13px;color:var(--muted)}
+.calendar-record .record-text{font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 6px}
+.calendar-record .text-button{font-size:13px;padding:8px 0;min-height:44px;margin:0}
+#message-edit-form textarea{min-height:180px;max-height:42dvh;line-height:1.8;font-size:16px;resize:vertical}
+#message-edit-form .text-button{min-height:44px;margin-left:16px}
+.message-edit-footer{position:sticky;bottom:-28px;display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;background:var(--panel);z-index:1}
+.message-edit-footer .settings-help{grid-column:1/-1;margin:0 0 5px}
+.message-edit-footer .primary-button{width:auto;margin:0}
+.message-edit-footer .text-button{margin:0!important;padding:10px}
+.edit-original{margin-top:20px;color:var(--muted);font-size:13px;line-height:1.8}
+.edit-original summary{cursor:pointer;padding:10px 0}
+.edit-original p{max-height:150px;overflow:auto;background:var(--surface);padding:12px;border-radius:10px}
+#message-actions{width:min(720px,calc(100% - 28px));max-height:90dvh;overflow:auto}
+.message-edit-attachments{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--reading-surface,var(--panel))}
+.message-edit-attachment-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.message-edit-attachment-heading h3{margin:0;font-size:15px;font-weight:500}
+#message-edit-attachment-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.message-edit-attachment-actions{display:flex;flex-wrap:wrap;gap:8px}
+.message-edit-attachment-actions .text-button{min-height:44px;padding:9px 16px;margin:0!important;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px}
+.message-edit-attachment-help,#message-edit-upload-status{font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}
+#message-edit-upload-status:empty{display:none}
+#message-edit-attachment-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+#message-edit-attachment-list:empty{display:none}
+.message-edit-attachment{position:relative;min-width:0;padding:0 0 9px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.message-edit-photo-preview{display:block;width:100%;padding:0;background:transparent}
+.message-edit-photo-preview img{display:block;width:100%;height:130px;object-fit:contain;background:var(--reading-surface,var(--panel));margin:0}
+.message-edit-attachment .attachment-card{width:100%;height:130px;min-width:0;margin:0;padding:45px 12px 12px;border:0;border-radius:0;background:transparent;align-content:start}
+.message-edit-attachment .attachment-card strong{max-height:42px;overflow:hidden;line-height:1.55;font-size:13px}
+.message-edit-attachment .attachment-card small{font-size:11px;max-height:32px;overflow:hidden;line-height:1.5}
+.message-edit-attachment-origin{display:block;margin:7px 12px 0;font-size:11px;color:var(--muted)}
+.message-edit-remove{position:absolute;top:0;right:0;min-width:44px;min-height:44px;width:44px;height:44px;padding:0;border:0;border-radius:0 10px 0 10px;color:var(--text);background:color-mix(in srgb,var(--panel) 94%,transparent);font-size:25px;line-height:1;z-index:1}
+.message-edit-remove:hover{background:var(--line)}
+.message-edit-attachment.message-edit-video{grid-column:1/-1}
+.message-edit-video .chat-video-attachment{padding:14px 12px 0}
+.message-edit-video .chat-video-attachment strong{padding-right:32px}
+#message-edit-form.is-file-drag .message-edit-attachments{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+.message-edit-attachment-actions button:focus-visible,.message-edit-remove:focus-visible,.message-edit-photo-preview:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#message-edit-form .message-edit-footer{margin-top:16px}
+#message-action-error{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+@media(max-width:680px){
+ #message-actions{padding:20px;max-height:92dvh}
+ #message-edit-form textarea{min-height:140px;max-height:35dvh}
+ .message-edit-attachments{padding:12px}
+ #message-edit-attachment-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .message-edit-photo-preview img,.message-edit-attachment .attachment-card{height:112px}
+ .message-edit-attachment .attachment-card{grid-template-columns:1fr;gap:4px;padding:42px 9px 9px}
+ .message-edit-attachment .attachment-symbol{display:none}
+ .message-edit-attachment .attachment-card small{grid-column:1}
+ .message-edit-attachment-origin{margin-left:9px;font-size:10px}
+ .message-edit-footer{bottom:-20px}
+}
+.message-edit-video>.attachment-card{display:grid;grid-template-columns:24px 1fr;gap:6px 8px;height:auto;min-height:88px;padding:18px 45px 15px 12px}
+.message-edit-video>.attachment-card .attachment-symbol{display:block;font-size:20px}
+.message-edit-video>.attachment-card small{grid-column:2}
+.home-reminders{margin:0 0 20px;padding:12px 17px;border-radius:16px;background:color-mix(in srgb,var(--panel) 96%,transparent)}
+.reminder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reminder-heading>small{font-size:12px;color:var(--muted)}
+.reminder-heading .text-button{font-size:12px;min-height:36px;padding:6px 0;margin:0}
+.home-reminder{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px;padding:6px 0;font-size:14px;color:var(--text)}
+.reminder-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.reminder-when{font-size:12px;color:var(--muted);white-space:nowrap}
+.reminder-details .home-reminder{align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.reminder-details .reminder-title{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.reminder-details .reminder-when{grid-column:2/-1}
+.chat-header .home-shortcut{background:transparent;min-width:56px;padding:8px;font-size:14px;color:var(--muted)}
+.chat-header .chat-search-button{width:44px;min-width:44px;height:44px}
+.chat-header .identity h1{font-size:18px;font-weight:500}
+.chat-header .identity p{font-size:12px;margin:5px 0 0}
+.settings-directory,.settings-back{display:none}
+.settings-tabs{gap:16px;scrollbar-width:none}.settings-tabs::-webkit-scrollbar{display:none}
+.settings-tabs button{font-size:14px}
+.settings-help{font-size:13px;line-height:1.85}
+.space-intro{font-size:14px;line-height:1.8;max-width:650px}
+@media(max-width:680px){
+ .diary-page,.memory-card{padding:22px;border-radius:16px}
+ .calendar-record{padding:16px;gap:12px}
+ .home-reminders{margin-bottom:18px;padding:10px 14px}
+ .home-tile.primary-tile{min-height:90px}
+ .chat-header{gap:5px}.chat-header .home-shortcut{display:none}
+ .chat-header .back-home{width:44px;min-width:44px;height:44px}
+ .chat-header .identity{min-width:0}.chat-header .identity h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+ .chat-header .stop-generation{font-size:12px;min-height:44px;padding:6px}
+ #settings-dialog{padding:22px;max-height:calc(100dvh - 36px)}
+ #settings-dialog .settings-tabs{display:none}
+ .settings-directory-open .settings-directory{display:grid;gap:0;margin:4px 0 20px}
+ .settings-directory-open [role=tabpanel]{display:none!important}
+ .settings-directory button{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:7px 10px;text-align:left;padding:18px 0;border-bottom:1px solid var(--line)}
+ .settings-directory strong{font-size:16px;font-weight:500}.settings-directory small{font-size:12px;line-height:1.7;color:var(--muted);grid-column:1}.settings-directory button>span{grid-column:2;grid-row:1/3;align-self:center;color:var(--muted);font-size:22px}
+ #settings-dialog:not(.settings-directory-open) .settings-back{display:block;min-height:44px;padding:8px 12px 8px 0;flex-shrink:0}
+ #settings-dialog:not(.settings-directory-open) .dialog-heading h2{font-size:18px}
+ #settings-dialog:not(.settings-directory-open)>.export-backup{display:none}
+ .settings-directory-open .dialog-footer{margin-top:12px}
+}

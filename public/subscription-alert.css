@@ -1,0 +1,15 @@
+.subscription-alert{--auth-bg:#fff2dc;--auth-line:#c28a3f;--auth-text:#654318;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px 14px;max-width:1600px;margin:0 auto;padding:12px 22px;background:var(--auth-bg);color:var(--auth-text);border-bottom:1px solid var(--auth-line);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.subscription-alert[hidden]{display:none}
+:root[data-theme=dark] .subscription-alert{--auth-bg:#30271b;--auth-line:#8d6c38;--auth-text:#f1d5a4}
+.subscription-alert-icon{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font-weight:700;margin-top:2px}
+.subscription-alert strong{display:block;font-size:14px;font-weight:650}
+.subscription-alert p{margin:3px 0 0}
+.subscription-alert details{margin-top:5px;font-size:12px}
+.subscription-alert summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.subscription-alert-actions{align-self:center;max-width:260px}
+.subscription-alert button{background:transparent;border:1px solid var(--auth-line);border-radius:9px;color:inherit;min-height:40px;padding:6px 12px;font-size:13px}
+.subscription-alert button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.subscription-alert [data-auth-feedback]{display:block;font-size:12px;margin-top:4px}
+.subscription-settings-warning{margin:10px 0;padding:12px;border:1px solid #af8249;border-radius:10px;color:var(--text);font-size:13px;line-height:1.7}
+.app-shell{height:calc(100dvh - var(--subscription-alert-height,0px))}
+@media(max-width:680px){.subscription-alert{grid-template-columns:22px minmax(0,1fr);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:6px 10px;font-size:12px}.subscription-alert-actions{grid-column:2;max-width:100%}.subscription-alert button{min-height:42px}.subscription-alert strong{font-size:13px}}

@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+private/
+data/
+backups/
+*.sqlite*
+*.db
+.worktrees/
+cli-work/

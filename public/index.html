@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F3EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Roche Limit">
+  <title>Roche Limit</title>
+  <link rel="icon" type="image/jpeg" href="/galaxy.jpg">
+  <link rel="apple-touch-icon" href="/galaxy.jpg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/speech.css">
+  <link rel="stylesheet" href="/customize.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <link rel="stylesheet" href="/space.css"><link rel="stylesheet" href="/cozy.css">
+  <link rel="stylesheet" href="/sky.css">
+  <link rel="stylesheet" href="/clawd-scene.css?v=look-2">
+  <link rel="stylesheet" href="/chat-extras.css">
+  <link rel="stylesheet" href="/backdrop.css">
+  <link rel="stylesheet" href="/journal.css">
+  <link rel="stylesheet" href="/markdown.css">
+  <link rel="stylesheet" href="/chat-interaction.css?v=wechat-swipe-1">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/location-map.css">
+  <link rel="stylesheet" href="/polish.css">
+  <link rel="stylesheet" href="/plot-threads.css">
+  <link rel="stylesheet" href="/modes.css?v=monologue-1">
+  <link rel="stylesheet" href="/subscription-alert.css">
+  <link rel="stylesheet" href="/look.css?v=navigation-20261028">
+  <script src="/app.js?v=local-translation-20261102" type="module"></script>
+<link rel="stylesheet" href="/wechat.css">
+</head>
+<body>
+  <aside id="subscription-alert" class="subscription-alert" role="alert" aria-live="polite" hidden>
+    <span class="subscription-alert-icon" aria-hidden="true">!</span>
+    <div><strong data-auth-title></strong><p data-auth-description></p><details><summary data-i18n="如何重新登录">如何重新登录</summary><p data-i18n="先在设置的模型页确认需要授权的是订阅 A 还是订阅 B。两个账号均由 Roche 独立保存，不共用电脑上的 Claude Code 登录。请在电脑上运行 Roche 对应账号的登录脚本，在官方页面完成授权；手机的 Roche 配对码无需重输。完成后点“重新检查”，也可在模型页切换到另一个已登录账号。">先在设置的模型页确认需要授权的是订阅 A 还是订阅 B。两个账号均由 Roche 独立保存，不共用电脑上的 Claude Code 登录。请在电脑上运行 Roche 对应账号的登录脚本，在官方页面完成授权；手机的 Roche 配对码无需重输。完成后点“重新检查”，也可在模型页切换到另一个已登录账号。</p></details></div>
+    <div class="subscription-alert-actions"><button type="button" data-auth-check data-i18n="我已登录，重新检查">我已登录，重新检查</button><span data-auth-feedback role="status"></span></div>
+  </aside>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航" data-i18n-aria-label="主导航">
+      <button class="brand" data-feature="home" aria-label="Roche Limit 首页" data-i18n-aria-label="Roche Limit 首页"><img src="/galaxy.jpg" alt="" width="34" height="34"><span>Roche Limit</span></button>
+      <div class="nav-caption">Home，sweet home💗</div>
+      <button class="conversation" id="chat-nav" data-feature="chat">
+        <span class="small-avatar companion-avatar">C</span><span class="conversation-label"><strong data-i18n="聊天">聊天</strong><span class="companion-name">Claude</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <div class="feature-nav">
+        <button data-feature="diary" class="nav-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v16H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2Zm-2 14a3 3 0 0 1 3-3h13M8 8h7"/></svg><span data-i18n="随笔">随笔</span></button>
+        <button data-feature="album" class="nav-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 4 3 4-6 4 6"/></svg><span data-i18n="相册">相册</span></button>
+        <button data-feature="wechat" class="nav-button" data-i18n="微信">微信</button>
+      </div>
+      <div class="sidebar-bottom"><button class="settings-trigger nav-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span data-i18n="设置">设置</span></button><span class="private-label" data-i18n="只属于这里的对话">只属于这里的对话</span></div>
+    </aside>
+    <main class="home-panel" id="home-view">
+      <header class="home-header"><span><img src="/galaxy.jpg" alt="" width="32" height="32">Roche Limit</span><button class="icon-button settings-trigger" aria-label="打开设置" data-i18n-aria-label="打开设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button></header>
+      <div class="home-content">
+        <div class="together"><span class="home-avatar user-avatar">我</span><span class="together-link" aria-hidden="true">·</span><span class="home-avatar companion-avatar">C</span></div>
+        <h1>Home，sweet home💗</h1><p class="home-names"><span class="user-name">我</span><span data-i18n="与">与</span><span class="companion-name">Claude</span></p>
+        <nav class="home-grid" aria-label="功能入口" data-i18n-aria-label="功能入口">
+          <button class="home-tile primary-tile" data-feature="chat"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-3 2v-7.5A8.5 8.5 0 0 1 10.5 6H13a8 8 0 0 1 8 5.5Z"/><path d="M7 11h9m-9 4h6"/></svg></span><strong data-i18n="聊天">聊天</strong><span data-i18n="继续我们的对话">继续我们的对话</span><svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="home-tile" data-feature="diary"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v16H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2Zm-2 14a3 3 0 0 1 3-3h13M8 8h7"/></svg></span><strong data-i18n="随笔">随笔</strong><span data-i18n="尚未开启">尚未开启</span></button>
+          <button class="home-tile" data-feature="album"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 4 3 4-6 4 6"/></svg></span><strong data-i18n="相册">相册</strong><span data-i18n="尚未开启">尚未开启</span></button>
+          <button class="home-tile" data-feature="wechat"><span class="tile-icon"></span><strong data-i18n="微信">微信</strong><span data-i18n="发消息给 Claude">发消息给 Claude</span></button>
+          <button class="home-tile settings-trigger"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></span><strong data-i18n="设置">设置</strong><span data-i18n="外观、彼此与模型">外观、彼此与模型</span></button>
+        </nav>
+      </div>
+    </main>
+    <main class="chat-panel" id="chat-view" hidden>
+      <header class="chat-header">
+        <button class="icon-button back-home" data-feature="chat" aria-label="返回聊天列表" data-i18n-aria-label="返回聊天列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="home-shortcut" data-feature="home" aria-label="返回 Home" data-i18n-aria-label="返回 Home">Home</button><div class="identity"><span class="header-avatar companion-avatar">C</span><div><h1 class="companion-name">Claude</h1><p id="connection-status" data-i18n="正在连接">正在连接</p></div></div>
+        <div class="chat-toolbar" role="group" aria-label="聊天操作" data-i18n-aria-label="聊天操作"><button class="icon-button settings-trigger" aria-label="聊天设置" data-i18n-aria-label="聊天设置" title="聊天设置" data-i18n-title="聊天设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button></div>
+      </header>
+      <section class="message-scroll" id="message-scroll" aria-label="聊天记录" data-i18n-aria-label="聊天记录" tabindex="0">
+        <div class="message-column">
+          <button id="load-older" class="text-button" hidden data-i18n="查看更早的消息">查看更早的消息</button>
+          <div id="messages"></div>
+          <div class="empty-state" id="empty-state" hidden><div class="empty-emblem"><img src="/galaxy.jpg" width="76" height="76" alt=""></div><h2 data-i18n="你好，Claude。">你好，Claude。</h2><p data-i18n="写下你想说的话。">写下你想说的话。</p></div>
+        </div>
+      </section>
+      <div class="composer-region">
+        <button id="scroll-bottom" class="scroll-bottom" hidden aria-label="回到最新消息" data-i18n-aria-label="回到最新消息" data-i18n="↓ 最新消息">↓ 最新消息</button>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <form id="composer" class="composer">
+          <textarea id="message-input" rows="1" maxlength="8000" placeholder="发消息给 Claude…" data-i18n-placeholder="发消息给 Claude…" aria-label="发消息给 Claude" data-i18n-aria-label="发消息给 Claude" enterkeyhint="enter" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" disabled></textarea>
+          <button id="send-button" class="send-button" type="submit" aria-label="发送消息" data-i18n-aria-label="发送消息" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </form>
+        <div class="composer-footnote"><button type="button" id="continue-button" class="text-button" title="继续写：接着上一段，不发送用户消息" data-i18n-title="继续写：接着上一段，不发送用户消息" aria-label="继续写" data-i18n-aria-label="继续写"><svg class="continue-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 11h6M4 16h6m5-7 5 4-5 4V9Z"/></svg><span class="continue-label" data-i18n="继续写 ↓">继续写 ↓</span></button><span class="keyboard-hint" data-i18n="Enter 换行 · Shift + Enter 发送">Enter 换行 · Shift + Enter 发送</span><span id="reply-status" role="status"></span></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title" data-i18n="设置">设置</h2><button id="close-settings" class="icon-button" aria-label="关闭设置" data-i18n-aria-label="关闭设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div class="settings-tabs" role="tablist" aria-label="设置分类" data-i18n-aria-label="设置分类"><button role="tab" id="appearance-tab" aria-selected="true" aria-controls="appearance-panel" data-settings-tab="appearance" data-i18n="外观">外观</button><button role="tab" id="profiles-tab" aria-selected="false" aria-controls="profiles-panel" data-settings-tab="profiles" tabindex="-1" data-i18n="彼此">彼此</button><button role="tab" id="model-tab" aria-selected="false" aria-controls="model-panel" data-settings-tab="model" tabindex="-1" data-i18n="模型">模型</button></div>
+    <div id="appearance-panel" role="tabpanel" aria-labelledby="appearance-tab">
+      <section class="settings-section"><h3 data-i18n="明暗">明暗</h3><fieldset class="theme-picker"><legend class="sr-only" data-i18n="选择外观">选择外观</legend><label><input type="radio" name="theme" value="light"><span data-i18n="浅色">浅色</span></label><label><input type="radio" name="theme" value="dark"><span data-i18n="深色">深色</span></label><label><input type="radio" name="theme" value="system" checked><span data-i18n="跟随系统">跟随系统</span></label></fieldset></section>
+          </div>
+    <div id="profiles-panel" role="tabpanel" aria-labelledby="profiles-tab" hidden>
+      <form id="profile-form">
+        <section class="profile-row"><div><span class="edit-avatar" id="user-avatar-preview">我</span><button type="button" class="text-button upload-avatar" data-person="user" data-i18n="更换我的头像">更换我的头像</button><button type="button" class="remove-avatar" data-person="user" data-i18n="恢复默认头像">恢复默认头像</button><input id="user-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><label class="name-field"><span data-i18n="我的昵称">我的昵称</span><input id="user-name-input" type="text" maxlength="40" required autocomplete="off" placeholder="我" data-i18n-placeholder="我的昵称"></label></section>
+        <section class="profile-row"><div><span class="edit-avatar" id="companion-avatar-preview">C</span><button type="button" class="text-button upload-avatar" data-person="companion" data-i18n="更换对方头像">更换对方头像</button><button type="button" class="remove-avatar" data-person="companion" data-i18n="恢复默认头像">恢复默认头像</button><input id="companion-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><label class="name-field"><span data-i18n="对方的昵称">对方的昵称</span><input id="companion-name-input" type="text" maxlength="40" required autocomplete="off" placeholder="Claude"></label></section>
+        <p class="settings-help" data-i18n="你们的昵称和头像会统一更新到聊天、列表和设置。选图后可以拖动和缩放裁剪。">你们的昵称和头像会统一更新到聊天、列表和设置。选图后可以拖动和缩放裁剪。</p><button class="primary-button" id="save-profiles" type="submit" data-i18n="保存称呼与头像">保存称呼与头像</button><p id="profile-status" class="save-status" role="status"></p>
+      </form>
+    </div>
+    <div id="model-panel" role="tabpanel" aria-labelledby="model-tab" hidden>
+      <p id="subscription-settings-warning" class="subscription-settings-warning" role="status" hidden></p>
+      <section class="settings-section"><h3 data-i18n="当前模型">当前模型</h3><div class="settings-card"><div class="setting-row"><span data-i18n="模型连接">模型连接</span><span id="model-state" data-i18n="未连接">未连接</span></div><p id="model-name" class="model-name"></p></div></section>
+      <form id="model-form"><label class="name-field"><span data-i18n="选择模型">选择模型</span><select id="model-select" required disabled><option value="" data-i18n="正在读取可用模型…">正在读取可用模型…</option></select></label><button type="button" id="reload-models" class="text-button" data-i18n="刷新模型列表">刷新模型列表</button><p class="settings-help" data-i18n="保存后从下一条消息生效，聊天记录不变。不同模型的速度和 API 费用不同。">保存后从下一条消息生效，聊天记录不变。不同模型的速度和 API 费用不同。</p><button class="primary-button" id="save-model" type="submit" disabled data-i18n="使用这个模型">使用这个模型</button><p id="model-status" class="save-status" role="status"></p></form>
+      <section id="subscription-model-accounts" class="settings-section">
+        <div class="subscription-account-heading"><h3 data-i18n="Claude 订阅账号">Claude 订阅账号</h3><button type="button" class="text-button" data-i18n="刷新账号状态">刷新账号状态</button></div>
+        <p class="settings-help" data-i18n="所选账号用于后续 Claude 订阅请求，包括微信。">所选账号用于后续 Claude 订阅请求，包括微信。</p>
+        <div class="subscription-accounts"></div>
+        <p class="save-status subscription-switch-feedback" role="status"></p>
+      </section>
+    </div>
+    <div class="dialog-footer">Roche Limit <span>0.18.0</span></div>
+  </dialog>
+  <dialog id="feature-dialog" aria-labelledby="feature-title"><div class="dialog-heading"><h2 id="feature-title"></h2><button class="icon-button" id="close-feature" aria-label="关闭功能说明" data-i18n-aria-label="关闭功能说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p id="feature-description"></p><p class="settings-help" data-i18n="此功能尚未开启，完成后可以从这里进入。">此功能尚未开启，完成后可以从这里进入。</p></dialog>
+  <dialog id="crop-dialog" aria-labelledby="crop-title">
+    <div class="dialog-heading"><h2 id="crop-title" data-i18n="裁剪头像">裁剪头像</h2><button type="button" class="text-button" id="crop-reset" data-i18n="重置">重置</button></div>
+    <p class="crop-help" id="crop-help" data-i18n="拖动图片调整位置，缩放选择想保留的部分。">拖动图片调整位置，缩放选择想保留的部分。</p>
+    <canvas id="crop-canvas" width="256" height="256" tabindex="0" aria-label="头像裁剪区域，可用方向键移动图片" data-i18n-aria-label="头像裁剪区域，可用方向键移动图片" aria-describedby="crop-help"></canvas>
+    <div class="crop-controls"><label for="crop-zoom" data-i18n="缩放">缩放</label><input id="crop-zoom" type="range" min="1" max="4" step="0.05" value="1"><output id="crop-zoom-label" for="crop-zoom">1.0×</output></div>
+    <div class="crop-preview-row"><canvas id="crop-preview" width="64" height="64" aria-label="头像效果预览" data-i18n-aria-label="头像效果预览"></canvas><span data-i18n="头像预览">头像预览</span></div>
+    <div class="crop-actions"><button type="button" id="crop-cancel" data-i18n="取消">取消</button><button type="button" class="primary-button" id="crop-confirm" data-i18n="确认裁剪">确认裁剪</button></div>
+  </dialog>
+  <noscript data-i18n="请启用 JavaScript 后使用聊天。">请启用 JavaScript 后使用聊天。</noscript>
+</body>
+</html>
+
+
+
